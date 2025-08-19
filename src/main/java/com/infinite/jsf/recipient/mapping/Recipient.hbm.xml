@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="com.infinite.jsf.recipient.model.Recipient"
+		table="recipient">
+		<id name="hId" type="string">
+			<column name="h_id" />
+
+		</id>
+
+		<property name="firstName" type="java.lang.String">
+			<column name="first_name" />
+		</property>
+
+		<property name="lastName" type="java.lang.String">
+			<column name="last_name" />
+		</property>
+
+		<property name="mobile" type="java.lang.String">
+			<column name="mobile" />
+		</property>
+
+		<property name="userName" type="java.lang.String">
+			<column name="user_name" />
+		</property>
+
+		<property name="gender">
+			<column name="gender" />
+			<type name="org.hibernate.type.EnumType">
+				<param name="enumClass">com.infinite.jsf.recipient.model.Gender</param>
+				<param name="type">12</param>
+			</type>
+		</property>
+		<property name="dob" type="date">
+			<column name="dob" />
+		</property>
+
+		<property name="address" type="java.lang.String">
+			<column name="address" />
+		</property>
+
+		<property name="createdAt" type="timestamp">
+			<column name="created_at" />
+		</property>
+
+		<property name="password" type="java.lang.String">
+			<column name="password" />
+		</property>
+
+		<property name="email" type="java.lang.String">
+			<column name="email" />
+		</property>
+
+		<property name="status">
+			<column name="status" />
+			<type name="org.hibernate.type.EnumType">
+				<param name="enumClass">com.infinite.jsf.recipient.model.RecipientStatus</param>
+				<param name="type">12</param>
+			</type>
+		</property>
+		
+		
+		   
+        <!-- One-to-many mapping for RecipientOtp -->
+        <set name="otps" cascade="all-delete-orphan" inverse="true" lazy="true">
+            <key column="h_id" />
+            <one-to-many class="com.infinite.jsf.recipient.model.RecipientOtp" />
+        </set>
+
+        <!-- One-to-many mapping for RecipientPasswordHistory -->
+        <set name="passwordHistories" cascade="all-delete-orphan" inverse="true" lazy="true">
+            <key column="h_id" />
+            <one-to-many class="com.infinite.jsf.recipient.model.RecipientPasswordHistory" />
+        </set>
+	</class>
+
+</hibernate-mapping>
+        

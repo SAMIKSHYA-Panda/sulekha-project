@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="http://java.sun.com/xml/ns/javaee" 
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+              xsi:schemaLocation="http://java.sun.com/xml/ns/javaee /WEB-INF/schema/web-facesconfig_2_0.xsd" 
+              version="2.0" metadata-complete="false">
+<!-- This file must be present with our jar, even if it is empty.  Otherwise, our Java annotations won't get scanned! -->
+    
+<managed-bean>
+	<managed-bean-name>recipientEnrollmentDao</managed-bean-name>
+    <managed-bean-class>com.infinite.jsf.recipient.daoImpl.RecipientEnrollmentDaoImpl</managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+</managed-bean>
+
+<managed-bean>
+	<managed-bean-name>recipient</managed-bean-name>
+    <managed-bean-class>com.infinite.jsf.recipient.model.Recipient</managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+</managed-bean>
+
+
+
+<!-- EJB Lookup Wrapper -->
+    <managed-bean>
+        <managed-bean-name>recipientEjbImpl</managed-bean-name>
+        <managed-bean-class>com.infinite.ejb.recipient.beanimpl.RecipientEjbImpl</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    
+<managed-bean>
+  <managed-bean-name>recipientEnrollmentController</managed-bean-name>
+    <managed-bean-class>com.infinite.jsf.recipient.controller.RecipientEnrollmentController</managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+  <managed-property>
+            <property-name>recipientEnrollmentDao</property-name>
+            <property-class>com.infinite.jsf.recipient.daoImpl.RecipientEnrollmentDaoImpl</property-class>
+            <value>#{recipientEnrollmentDao}</value>
+    </managed-property>
+    
+    <managed-property>
+            <property-name>recipient</property-name>
+            <property-class>com.infinite.jsf.recipient.model.Recipient</property-class>
+            <value>#{recipient}</value>
+    </managed-property>
+    
+    
+    
+            <!-- Inject EJB Remote  -->
+        <managed-property>
+            <property-name>recipientEjbImpl</property-name>
+            <property-class>com.infinite.ejb.recipient.beanimpl.RecipientEjbImpl</property-class>
+            <value>#{recipientEjbImpl}</value>
+        </managed-property>
+
+ </managed-bean>
+ 
+
+</faces-config>
+    
+    
+    
